@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+coverage/
+
+# Environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Local databases and logs
+*.log
+npm-debug.log*
+.pgdata/
+tmp/
+.openapi-cache/
+tsconfig.tsbuildinfo
+
+# Raw and processed datasets are never committed
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ML artifacts that are large or reproducible (metrics JSON is committed)
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+models/*.onnx
+models/*.onnx.data
+!models/.gitkeep
+
+# Report fonts downloaded by scripts (binary assets, not source)
+scripts/report/assets/fonts/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
