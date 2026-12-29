@@ -1,41 +1,32 @@
-# Dependencies
-node_modules/
-
-# Build output
-.next/
-out/
-dist/
-coverage/
-
 # Environment files (only .env.example is committed)
 .env
 .env.*
 !.env.example
 
-# Local databases and logs
+# Local databases, logs and caches
 *.log
-npm-debug.log*
 .pgdata/
 tmp/
 .openapi-cache/
-tsconfig.tsbuildinfo
+kaggle.json
 
 # Raw and processed datasets are never committed
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-kaggle.json
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-.ipynb_checkpoints/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
 
 # ML artifacts that are large or reproducible (metrics JSON is committed)
 ml/artifacts/*

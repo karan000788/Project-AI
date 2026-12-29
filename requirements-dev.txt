@@ -1,0 +1,9 @@
+# Development and CI tools (installs requirements.txt too).
+-r requirements.txt
+
+httpx==0.28.1
+mypy==2.5.0
+pip-audit==2.10.0
+pytest==9.2.0
+ruff==0.17.8
+types-PyYAML==6.0.12.20261226

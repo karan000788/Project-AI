@@ -148,8 +148,9 @@ raw files in `data/raw/`, cleaned derived files in `data/processed/`, and only
 
 ## 6. Toolchain status for data work (2026-12-29)
 
-- Node.js 24.16.0 (target 22 LTS), npm 12.2.3
-- Python 3.13.2 with pandas 2.2.3, numpy 2.1.3, scikit-learn 1.9.1, xgboost 3.5.0,
+- Python 3.13.2 is the only runtime needed for the backend and later data work.
+  Data/ML packages are pinned in `requirements-ml.txt` and installed locally:
+  pandas 2.2.3, numpy 2.1.3, scikit-learn 1.9.1, xgboost 3.5.0,
   lightgbm 4.7.0, onnx 1.24.0, onnxmltools 1.17.0, skl2onnx 1.21.0,
   onnxruntime 1.32.0, sentence-transformers 6.3.0, kagglehub 1.0.0, datasets
   5.2.0, ucimlrepo 0.0.7, matplotlib 3.10.8, reportlab 4.5.1, holidays 0.111,

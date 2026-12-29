@@ -11,6 +11,7 @@ Usage:
         --output docs/reports/phase-00-setup.pdf \
         --openapi docs/openapi.yaml
 """
+
 from __future__ import annotations
 
 import argparse
@@ -38,8 +39,8 @@ from reportlab.platypus import (
     HRFlowable,
     Image,
     KeepTogether,
-    PageTemplate,
     PageBreak,
+    PageTemplate,
     Paragraph,
     Spacer,
     Table,
@@ -127,7 +128,9 @@ def inline_markup(text: str) -> str:
     safe = escape(str(text))
     safe = re.sub(
         r"`([^`]+)`",
-        lambda match: f'<font name="{FONT_MONO}" size="8.6" color="#0F766E">{match.group(1)}</font>',
+        lambda match: (
+            f'<font name="{FONT_MONO}" size="8.6" color="#0F766E">{match.group(1)}</font>'
+        ),
         safe,
     )
     safe = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", safe)
@@ -170,10 +173,10 @@ class ReportNumberedCanvas(canvas.Canvas):
 
         self.line(MARGIN_X, 13 * mm, PAGE_WIDTH - MARGIN_X, 13 * mm)
         self.setFont(FONT_REGULAR, 7.5)
-        self.drawString(MARGIN_X, 9 * mm, "Generated from repository contents and real test output.")
-        self.drawRightString(
-            PAGE_WIDTH - MARGIN_X, 9 * mm, f"Page {page_number} of {total_pages}"
+        self.drawString(
+            MARGIN_X, 9 * mm, "Generated from repository contents and real test output."
         )
+        self.drawRightString(PAGE_WIDTH - MARGIN_X, 9 * mm, f"Page {page_number} of {total_pages}")
         self.restoreState()
 
 
@@ -425,9 +428,11 @@ def _wrap_code_lines(lines: list[Any], style: ParagraphStyle) -> list[str]:
             continue
         while pdfmetrics.stringWidth(remaining, style.fontName, style.fontSize) > max_width:
             cut = len(remaining)
-            while cut > 1 and pdfmetrics.stringWidth(
-                remaining[:cut], style.fontName, style.fontSize
-            ) > max_width:
+            while (
+                cut > 1
+                and pdfmetrics.stringWidth(remaining[:cut], style.fontName, style.fontSize)
+                > max_width
+            ):
                 cut -= 1
             wrapped.append(remaining[:cut])
             remaining = "    " + remaining[cut:]
@@ -545,7 +550,9 @@ def add_section_flowables(
         sub_tables: list[Any] = []
         for table_spec in subsection.get("tables", []):
             if table_spec.get("caption"):
-                first_flowables.append(Paragraph(inline_markup(table_spec["caption"]), styles["body"]))
+                first_flowables.append(
+                    Paragraph(inline_markup(table_spec["caption"]), styles["body"])
+                )
             table_flowable = make_table(
                 table_spec["headers"],
                 table_spec["rows"],
@@ -603,7 +610,10 @@ def make_story(
     meta_table = Table(
         [
             [
-                Paragraph(inline_markup(cell), styles["cover_meta_label"] if index % 2 == 0 else styles["cover_meta_value"])
+                Paragraph(
+                    inline_markup(cell),
+                    styles["cover_meta_label"] if index % 2 == 0 else styles["cover_meta_value"],
+                )
                 for index, cell in enumerate(row)
             ]
             for row in meta_rows
@@ -701,7 +711,7 @@ def main() -> int:
     parser.add_argument(
         "--openapi",
         default="docs/openapi.yaml",
-        help="OpenAPI YAML path used by sections with \"openapi\": true",
+        help='OpenAPI YAML path used by sections with "openapi": true',
     )
     args = parser.parse_args()
 

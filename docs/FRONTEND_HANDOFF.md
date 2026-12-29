@@ -10,7 +10,7 @@ are added in the phase that implements them.
 
 ## 1. Base URL and content type
 
-- Local backend: `http://localhost:3001` (`npm run dev`).
+- Local backend: `http://localhost:3001` (`python run.py --reload`).
 - Local frontend origin allowed by CORS: `http://localhost:3000`.
 - Requests and responses are JSON (`Content-Type: application/json`), except
   `GET /api/docs` (HTML) and `GET /api/docs/openapi` (YAML).
@@ -18,10 +18,12 @@ are added in the phase that implements them.
   outside the version prefix: `/api/health`, `/api/health/ready`,
   `/api/docs`, `/api/docs/openapi`.
 - Machine-readable contract:
-  - `docs/openapi.yaml` (OpenAPI 3.1, generated from the same zod schemas used
-    at runtime)
-  - `docs/api-types.d.ts` (TypeScript types generated from the OpenAPI file)
+  - `docs/openapi.yaml` (OpenAPI 3.1, generated from the same Pydantic models
+    used at runtime)
   - live UI: `GET /api/docs`
+  - optional TypeScript types for the frontend, generated in the frontend
+    repo from the OpenAPI file:
+    `npx openapi-typescript docs/openapi.yaml -o src/types/api.d.ts`
 
 ## 2. Response envelope (stable)
 

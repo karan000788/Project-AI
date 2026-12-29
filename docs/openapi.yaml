@@ -1,395 +1,246 @@
 openapi: 3.1.0
 info:
   title: BookAnything API
+  description: Backend API for BookAnything. This file is generated from the same Pydantic models used
+    at runtime. Phase 0 contains only system endpoints.
   version: 0.1.0
-  description: Backend API for BookAnything. This file is generated from the same zod schemas used at
-    runtime. Phase 0 contains only system endpoints.
 servers:
-  - url: /
-    description: Current deployment
-tags:
-  - name: System
-    description: Health and readiness endpoints.
-components:
-  schemas:
-    Meta:
-      type: object
-      properties:
-        request_id:
-          type: string
-          minLength: 1
-        page:
-          type: integer
-          exclusiveMinimum: 0
-        page_size:
-          type: integer
-          minimum: 1
-          maximum: 100
-        total:
-          type: integer
-          minimum: 0
-        server_time:
-          type: string
-          format: date-time
-      required:
-        - request_id
-      additionalProperties: false
-    ErrorEnvelope:
-      type: object
-      properties:
-        error:
-          type: object
-          properties:
-            code:
-              type: string
-              enum:
-                - VALIDATION
-                - UNAUTHENTICATED
-                - FORBIDDEN
-                - NOT_FOUND
-                - CONFLICT
-                - SLOT_UNAVAILABLE
-                - HOLD_EXPIRED
-                - INVALID_TRANSITION
-                - POLICY_VIOLATION
-                - RATE_LIMITED
-                - PAYMENT_ERROR
-                - NOT_CONFIGURED
-                - INTERNAL
-            message:
-              type: string
-              minLength: 1
-            details:
-              anyOf:
-                - type: object
-                  additionalProperties: {}
-                - type: array
-                  items: {}
-                - type: "null"
-            request_id:
-              type: string
-              minLength: 1
-          required:
-            - code
-            - message
-            - details
-            - request_id
-          additionalProperties: false
-      required:
-        - error
-      additionalProperties: false
-    HealthResponse:
-      type: object
-      properties:
-        data:
-          type: object
-          properties:
-            status:
-              type: string
-              enum:
-                - ok
-            service:
-              type: string
-              minLength: 1
-            version:
-              type: string
-              minLength: 1
-            environment:
-              type: string
-              enum:
-                - development
-                - test
-                - production
-            timestamp:
-              type: string
-              format: date-time
-            uptime_seconds:
-              type: integer
-              minimum: 0
-          required:
-            - status
-            - service
-            - version
-            - environment
-            - timestamp
-            - uptime_seconds
-          additionalProperties: false
-        meta:
-          type: object
-          properties:
-            request_id:
-              type: string
-              minLength: 1
-            page:
-              type: integer
-              exclusiveMinimum: 0
-            page_size:
-              type: integer
-              minimum: 1
-              maximum: 100
-            total:
-              type: integer
-              minimum: 0
-            server_time:
-              type: string
-              format: date-time
-          required:
-            - request_id
-          additionalProperties: false
-      required:
-        - data
-        - meta
-      additionalProperties: false
-    ReadinessResponse:
-      type: object
-      properties:
-        data:
-          type: object
-          properties:
-            status:
-              type: string
-              enum:
-                - ready
-            checks:
-              type: object
-              properties:
-                database:
-                  type: string
-                  enum:
-                    - ok
-              required:
-                - database
-              additionalProperties: false
-            database_latency_ms:
-              type: integer
-              minimum: 0
-            timestamp:
-              type: string
-              format: date-time
-          required:
-            - status
-            - checks
-            - database_latency_ms
-            - timestamp
-          additionalProperties: false
-        meta:
-          type: object
-          properties:
-            request_id:
-              type: string
-              minLength: 1
-            page:
-              type: integer
-              exclusiveMinimum: 0
-            page_size:
-              type: integer
-              minimum: 1
-              maximum: 100
-            total:
-              type: integer
-              minimum: 0
-            server_time:
-              type: string
-              format: date-time
-          required:
-            - request_id
-          additionalProperties: false
-      required:
-        - data
-        - meta
-      additionalProperties: false
-  parameters: {}
+- url: /
+  description: Current deployment
 paths:
   /api/health:
     get:
-      operationId: getHealth
       tags:
-        - System
+      - System
       summary: Liveness check
       description: Returns 200 while the API process is running. Does not touch the database.
+      operationId: getHealth
       responses:
-        "200":
+        '200':
           description: The API process is alive.
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      status:
-                        type: string
-                        enum:
-                          - ok
-                      service:
-                        type: string
-                        minLength: 1
-                      version:
-                        type: string
-                        minLength: 1
-                      environment:
-                        type: string
-                        enum:
-                          - development
-                          - test
-                          - production
-                      timestamp:
-                        type: string
-                        format: date-time
-                      uptime_seconds:
-                        type: integer
-                        minimum: 0
-                    required:
-                      - status
-                      - service
-                      - version
-                      - environment
-                      - timestamp
-                      - uptime_seconds
-                    additionalProperties: false
-                  meta:
-                    type: object
-                    properties:
-                      request_id:
-                        type: string
-                        minLength: 1
-                      page:
-                        type: integer
-                        exclusiveMinimum: 0
-                      page_size:
-                        type: integer
-                        minimum: 1
-                        maximum: 100
-                      total:
-                        type: integer
-                        minimum: 0
-                      server_time:
-                        type: string
-                        format: date-time
-                    required:
-                      - request_id
-                    additionalProperties: false
-                required:
-                  - data
-                  - meta
-                additionalProperties: false
+                $ref: '#/components/schemas/HealthResponse'
   /api/health/ready:
     get:
-      operationId: getReadiness
       tags:
-        - System
+      - System
       summary: Readiness check
       description: Checks that the API can reach PostgreSQL.
+      operationId: getReadiness
       responses:
-        "200":
+        '200':
           description: The API is ready to serve traffic.
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      status:
-                        type: string
-                        enum:
-                          - ready
-                      checks:
-                        type: object
-                        properties:
-                          database:
-                            type: string
-                            enum:
-                              - ok
-                        required:
-                          - database
-                        additionalProperties: false
-                      database_latency_ms:
-                        type: integer
-                        minimum: 0
-                      timestamp:
-                        type: string
-                        format: date-time
-                    required:
-                      - status
-                      - checks
-                      - database_latency_ms
-                      - timestamp
-                    additionalProperties: false
-                  meta:
-                    type: object
-                    properties:
-                      request_id:
-                        type: string
-                        minLength: 1
-                      page:
-                        type: integer
-                        exclusiveMinimum: 0
-                      page_size:
-                        type: integer
-                        minimum: 1
-                        maximum: 100
-                      total:
-                        type: integer
-                        minimum: 0
-                      server_time:
-                        type: string
-                        format: date-time
-                    required:
-                      - request_id
-                    additionalProperties: false
-                required:
-                  - data
-                  - meta
-                additionalProperties: false
-        "503":
+                $ref: '#/components/schemas/ReadinessResponse'
+        '503':
           description: The API is running but a dependency is not ready.
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  error:
-                    type: object
-                    properties:
-                      code:
-                        type: string
-                        enum:
-                          - VALIDATION
-                          - UNAUTHENTICATED
-                          - FORBIDDEN
-                          - NOT_FOUND
-                          - CONFLICT
-                          - SLOT_UNAVAILABLE
-                          - HOLD_EXPIRED
-                          - INVALID_TRANSITION
-                          - POLICY_VIOLATION
-                          - RATE_LIMITED
-                          - PAYMENT_ERROR
-                          - NOT_CONFIGURED
-                          - INTERNAL
-                      message:
-                        type: string
-                        minLength: 1
-                      details:
-                        anyOf:
-                          - type: object
-                            additionalProperties: {}
-                          - type: array
-                            items: {}
-                          - type: "null"
-                      request_id:
-                        type: string
-                        minLength: 1
-                    required:
-                      - code
-                      - message
-                      - details
-                      - request_id
-                    additionalProperties: false
-                required:
-                  - error
-                additionalProperties: false
-webhooks: {}
+                $ref: '#/components/schemas/ErrorEnvelope'
+components:
+  schemas:
+    ErrorCode:
+      type: string
+      enum:
+      - VALIDATION
+      - UNAUTHENTICATED
+      - FORBIDDEN
+      - NOT_FOUND
+      - CONFLICT
+      - SLOT_UNAVAILABLE
+      - HOLD_EXPIRED
+      - INVALID_TRANSITION
+      - POLICY_VIOLATION
+      - RATE_LIMITED
+      - PAYMENT_ERROR
+      - NOT_CONFIGURED
+      - INTERNAL
+      title: ErrorCode
+      description: Error codes the frontend switches on. Never rename without a version bump.
+    ErrorEnvelope:
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorInfo'
+      additionalProperties: false
+      type: object
+      required:
+      - error
+      title: ErrorEnvelope
+      description: Envelope returned for every error response.
+    ErrorInfo:
+      properties:
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          type: string
+          minLength: 1
+          title: Message
+        details:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - items: {}
+            type: array
+          - type: 'null'
+          title: Details
+        request_id:
+          type: string
+          minLength: 1
+          title: Request Id
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - message
+      - details
+      - request_id
+      title: ErrorInfo
+      description: Error payload. request_id always matches the X-Request-Id header.
+    HealthData:
+      properties:
+        status:
+          type: string
+          const: ok
+          title: Status
+        service:
+          type: string
+          minLength: 1
+          title: Service
+        version:
+          type: string
+          minLength: 1
+          title: Version
+        environment:
+          type: string
+          enum:
+          - development
+          - test
+          - production
+          title: Environment
+        timestamp:
+          type: string
+          format: date-time
+          title: Timestamp
+        uptime_seconds:
+          type: integer
+          minimum: 0.0
+          title: Uptime Seconds
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - service
+      - version
+      - environment
+      - timestamp
+      - uptime_seconds
+      title: HealthData
+      description: Payload of GET /api/health.
+    HealthResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/HealthData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      additionalProperties: false
+      type: object
+      required:
+      - data
+      - meta
+      title: HealthResponse
+      description: Success envelope for GET /api/health.
+    Meta:
+      properties:
+        request_id:
+          type: string
+          minLength: 1
+          title: Request Id
+        page:
+          anyOf:
+          - type: integer
+            exclusiveMinimum: 0.0
+          - type: 'null'
+          title: Page
+        page_size:
+          anyOf:
+          - type: integer
+            maximum: 100.0
+            minimum: 1.0
+          - type: 'null'
+          title: Page Size
+        total:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Total
+        server_time:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Server Time
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      title: Meta
+      description: Metadata attached to every success response.
+    ReadinessChecks:
+      properties:
+        database:
+          type: string
+          const: ok
+          title: Database
+      additionalProperties: false
+      type: object
+      required:
+      - database
+      title: ReadinessChecks
+      description: Dependency checks reported by readiness.
+    ReadinessData:
+      properties:
+        status:
+          type: string
+          const: ready
+          title: Status
+        checks:
+          $ref: '#/components/schemas/ReadinessChecks'
+        database_latency_ms:
+          type: integer
+          minimum: 0.0
+          title: Database Latency Ms
+        timestamp:
+          type: string
+          format: date-time
+          title: Timestamp
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - checks
+      - database_latency_ms
+      - timestamp
+      title: ReadinessData
+      description: Payload of GET /api/health/ready when the API is ready.
+    ReadinessResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/ReadinessData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      additionalProperties: false
+      type: object
+      required:
+      - data
+      - meta
+      title: ReadinessResponse
+      description: Success envelope for GET /api/health/ready.
+tags:
+- name: System
+  description: Health and readiness endpoints.

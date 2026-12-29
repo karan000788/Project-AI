@@ -75,7 +75,7 @@ available; Phase 11 is not started until this is resolved.
 
 These remain **not built** until you explicitly approve them:
 
-- image `blurhash` generation with `sharp`,
+- image `blurhash` generation (Python `blurhash` package planned),
 - `GET /public/availability/days` month overview,
 - Nominatim geocoding proxy,
 - text-to-speech endpoint.

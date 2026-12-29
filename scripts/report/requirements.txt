@@ -1,4 +1,4 @@
-# Minimal packages for `npm run report:pdf`.
+# Minimal packages for the PDF report generator (scripts/report/make_pdf.py).
 reportlab==4.5.1
 PyYAML==6.0.3
 matplotlib==3.10.8
